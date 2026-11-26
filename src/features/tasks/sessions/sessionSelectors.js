@@ -16,6 +16,48 @@ export const selectTotalStudyTime = createSelector(
   }
 );
 
+// Calculate daily study time for the current week
+export const selectDailyStudyTime = createSelector(
+  [selectAllSessions],
+  (sessions) => {
+    const today = new Date();
+    const weekStart = getStartOfWeek(today);
+
+    return Array.from({ length: 7 }, (_, index) => {
+      const date = new Date(weekStart);
+
+      date.setDate(weekStart.getDate() + index);
+
+      const nextDate = new Date(date);
+      nextDate.setDate(nextDate.getDate() + 1);
+
+      const durationMs = sessions.reduce(
+        (total, session) => {
+          const completedDate = new Date(session.completedAt);
+
+          if (
+            completedDate >= date &&
+            completedDate < nextDate
+          ) {
+            return total + session.durationMs;
+          }
+
+          return total;
+        },
+        0
+      );
+
+      return {
+        date: date.toISOString().split("T")[0],
+        day: date.toLocaleDateString("en-US", {
+          weekday: "short"
+        }),
+        durationMs
+      };
+    });
+  }
+);
+
 // Calculate the beginning of the current week (Monday)
 function getStartOfWeek(date) {
   const start = new Date(date);

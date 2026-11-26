@@ -30,6 +30,7 @@ import {
 import StatCard from "../components/StatCard";
 import TaskItem from "../components/TaskItem";
 import StudyTimer from "../components/StudyTimer";
+import WeeklyStudyChart from "../components/WeeklyStudyChart";
 
 function Dashboard() {
 
@@ -303,6 +304,8 @@ function Dashboard() {
             )}
           </div>
         </div>
+
+        <WeeklyStudyChart/>
 
         {/* Weekly Progress */}
         <div className="progress-section">
